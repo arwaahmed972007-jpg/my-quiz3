@@ -1,0 +1,529 @@
+   // A -
+
+        using namespace std;
+
+    int main() {
+        int n;
+        cin >> n;
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                cout << i;
+            }
+            cout << "\n";
+        }
+
+        return 0;
+    }
+   // B -
+        using namespace std;
+
+    int main() {
+        int n;
+        cin >> n;
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                if (j == 1 || j == i || i == n) {
+                    cout << "*";
+                }
+                else {
+                    cout << " ";
+                }
+                if (j < i) {
+                    cout << " ";
+                }
+            }
+            cout << "\n";
+        }
+
+        return 0;
+       // C -
+
+            using namespace std;
+
+        int main() {
+            int n;
+            cin >> n;
+
+            for (int i = n; i >= 1; i--) {
+                for (int j = 1; j <= i; j++) {
+                    cout << "*";
+                    if (j < i) {
+                        cout << " ";
+                    }
+                }
+                cout << "\n";
+            }
+
+            return 0;
+           // D -
+                using namespace std;
+
+            int main() {
+                int n;
+                cin >> n;
+
+                bool first = true;
+                for (int i = 1; i <= n; i++) {
+                    bool is_prime = (i > 1);
+                    for (int j = 2; j * j <= i; j++) {
+                        if (i % j == 0) {
+                            is_prime = false;
+                            break;
+                        }
+                    }
+
+                    if (!is_prime) {
+                        if (!first) {
+                            cout << " ";
+                        }
+                        cout << i;
+                        first = false;
+                    }
+                }
+                cout << "\n";
+
+                return 0;
+               // E -
+                    using namespace std;
+
+                int main() {
+                    string s;
+                    cin >> s;
+
+                    string words[10] = {
+                        "zero", "one", "two", "three", "four",
+                        "five", "six", "seven", "eight", "nine"
+                    };
+
+                    for (size_t i = 0; i < s.size(); i++) {
+                        if (i > 0) {
+                            cout << " ";
+                        }
+                        cout << words[s[i] - '0'];
+                    }
+                    cout << "\n";
+
+                    return 0;
+                   // F -
+
+                        using namespace std;
+
+                    int main() {
+                        int n;
+                        cin >> n;
+
+                        int a[1005];
+                        int odd_cnt = 0, even_cnt = 0;
+
+                        for (int i = 0; i < n; i++) {
+                            cin >> a[i];
+                            if (a[i] % 2 == 0) {
+                                even_cnt++;
+                            }
+                            else {
+                                odd_cnt++;
+                            }
+                        }
+
+                        cout << "odd: " << odd_cnt << "\n";
+                        cout << "even: " << even_cnt << "\n";
+
+                        return 0;
+                        //G-
+                        using namespace std;
+
+                        int main() {
+                            int n;
+                            cin >> n;
+
+                            int a[1005];
+                            for (int i = 0; i < n; i++) {
+                                cin >> a[i];
+                            }
+
+                            int k;
+                            cin >> k;
+
+                            int ans = -1;
+                            for (int i = 0; i < n; i++) {
+                                if (a[i] == k) {
+                                    ans = i;
+                                    break;
+                                }
+                            }
+
+                            cout << ans << "\n";
+                            return 0;
+                            //H-
+                            using namespace std;
+
+                            int main() {
+                                int n;
+                                cin >> n;
+
+                                int a[1005];
+                                for (int i = 0; i < n; i++) {
+                                    cin >> a[i];
+                                }
+
+                                int k;
+                                cin >> k;
+
+                                int cnt = 0;
+                                for (int i = 0; i < n; i++) {
+                                    if (a[i] == k) {
+                                        cnt++;
+                                    }
+                                }
+
+                                cout << cnt << "\n";
+                                return 0;
+                                //I-
+                                using namespace std;
+
+                                int main() {
+                                    int n;
+                                    cin >> n;
+
+                                    int a[1005], b[1005];
+                                    for (int i = 0; i < n; i++) {
+                                        cin >> a[i];
+                                    }
+
+                                    for (int i = 0; i < n; i++) {
+                                        b[i] = a[i];
+                                    }
+
+                                    for (int i = 0; i < n; i++) {
+                                        if (i > 0) cout << " ";
+                                        cout << a[i];
+                                    }
+                                    cout << "\n";
+
+                                    for (int i = 0; i < n; i++) {
+                                        if (i > 0) cout << " ";
+                                        cout << b[i];
+                                    }
+                                    cout << "\n";
+
+                                    return 0;
+                                    //J-
+                                    using namespace std;
+
+                                    int main() {
+                                        int n;
+                                        cin >> n;
+
+                                        int a[1005];
+                                        for (int i = 0; i < n; i++) {
+                                            cin >> a[i];
+                                            a[i] = -a[i];
+                                        }
+
+                                        for (int i = 0; i < n; i++) {
+                                            if (i > 0) cout << " ";
+                                            cout << a[i];
+                                        }
+                                        cout << "\n";
+
+                                        return 0;
+                                        //K-
+                                        using namespace std;
+
+                                        int main() {
+                                            int n;
+                                            cin >> n;
+
+                                            long long a[1005];
+                                            for (int i = 0; i < n; i++) {
+                                                cin >> a[i];
+                                                a[i] *= 2;
+                                            }
+
+                                            for (int i = 0; i < n; i++) {
+                                                if (i > 0) cout << " ";
+                                                cout << a[i];
+                                            }
+                                            cout << "\n";
+
+                                            return 0;
+                                            //L-
+                                            using namespace std;
+
+                                            int main() {
+                                                int n;
+                                                cin >> n;
+
+                                                int a[1005];
+                                                for (int i = 0; i < n; i++) {
+                                                    cin >> a[i];
+                                                }
+
+                                                bool found = false;
+                                                for (int i = 0; i < n; i++) {
+                                                    int cnt = 0;
+                                                    for (int j = 0; j < n; j++) {
+                                                        if (a[i] == a[j]) {
+                                                            cnt++;
+                                                        }
+                                                    }
+                                                    if (cnt == 1) {
+                                                        if (found) {
+                                                            cout << " ";
+                                                        }
+                                                        cout << a[i];
+                                                        found = true;
+                                                    }
+                                                }
+
+                                                if (!found) {
+                                                    cout << "NO";
+                                                }
+                                                cout << "\n";
+
+                                                return 0;
+                                                //M-
+                                                using namespace std;
+
+                                                int main() {
+                                                    int n;
+                                                    cin >> n;
+
+                                                    long long a[1005];
+                                                    for (int i = 0; i < n; i++) {
+                                                        cin >> a[i];
+                                                    }
+
+                                                    long long target = a[n - 1];
+
+                                                    for (int i = 0; i < n; i++) {
+                                                        for (int j = 0; j < n; j++) {
+                                                            if (i != j && a[i] + a[j] == target) {
+                                                                cout << a[i] << " " << a[j] << "\n";
+                                                            }
+                                                        }
+                                                    }
+
+                                                    return 0;
+                                                    //N-
+                                                    using namespace std;
+
+                                                    int main() {
+                                                        int n;
+                                                        cin >> n;
+
+                                                        long long a[1005];
+                                                        long long sum = 0;
+
+                                                        for (int i = 0; i < n; i++) {
+                                                            cin >> a[i];
+                                                            sum += a[i];
+                                                        }
+
+                                                        if (sum % 2 == 0) {
+                                                            cout << "even\n";
+                                                        }
+                                                        else {
+                                                            cout << "odd\n";
+                                                        }
+
+                                                        return 0;
+                                                        //O-
+                                                        using namespace std;
+
+                                                        int main() {
+                                                            int n;
+                                                            cin >> n;
+
+                                                            int a[1005];
+                                                            for (int i = 0; i < n; i++) {
+                                                                cin >> a[i];
+                                                            }
+
+                                                            for (int i = 0; i < n; i++) {
+                                                                bool has_opposite = false;
+                                                                for (int j = 0; j < n; j++) {
+                                                                    if (a[j] == -a[i]) {
+                                                                        has_opposite = true;
+                                                                        break;
+                                                                    }
+                                                                }
+                                                                if (!has_opposite) {
+                                                                    cout << a[i] << "\n";
+                                                                    break;
+                                                                }
+                                                            }
+
+                                                            return 0;
+                                                            //P-
+                                                            using namespace std;
+
+                                                            int main() {
+                                                                int n;
+                                                                cin >> n;
+
+                                                                long long a[1005];
+                                                                for (int i = 0; i < n; i++) {
+                                                                    cin >> a[i];
+                                                                }
+
+                                                                int p;
+                                                                cin >> p;
+
+                                                                if (p < 0 || p >= n) {
+                                                                    cout << "Invalid Position\n";
+                                                                    return 0;
+                                                                }
+
+                                                                for (int i = p; i < n - 1; i++) {
+                                                                    a[i] = a[i + 1];
+                                                                }
+                                                                n--;
+
+                                                                for (int i = 0; i < n; i++) {
+                                                                    if (i > 0) cout << " ";
+                                                                    cout << a[i];
+                                                                }
+                                                                cout << "\n";
+
+                                                                return 0;
+                                                                //Q-
+                                                                using namespace std;
+
+                                                                int main() {
+                                                                    int n;
+                                                                    cin >> n;
+
+                                                                    for (int i = 1; i <= n; i++) {
+                                                                        for (int s = 1; s <= n - i; s++) {
+                                                                            cout << " ";
+                                                                        }
+                                                                        for (int j = 1; j <= 2 * i - 1; j++) {
+                                                                            cout << "*";
+                                                                        }
+                                                                        cout << "\n";
+                                                                    }
+
+                                                                    return 0;
+                                                                    //R-
+                                                                    using namespace std;
+
+                                                                    int main() {
+                                                                        int n;
+                                                                        cin >> n;
+
+                                                                        for (int i = 1; i <= n; i++) {
+                                                                            for (int s = 1; s <= n - i; s++) {
+                                                                                cout << " ";
+                                                                            }
+                                                                            for (int j = 1; j <= n; j++) {
+                                                                                cout << "*";
+                                                                            }
+                                                                            cout << "\n";
+                                                                        }
+
+                                                                        return 0;
+                                                                        //S-
+                                                                        using namespace std;
+
+                                                                        int main() {
+                                                                            int n;
+                                                                            cin >> n;
+
+                                                                           
+                                                                            for (int i = 1; i <= n; i++) {
+                                                                                for (int s = 1; s <= n - i; s++) {
+                                                                                    cout << " ";
+                                                                                }
+                                                                                for (int j = 1; j <= 2 * i - 1; j++) {
+                                                                                    cout << "*";
+                                                                                }
+                                                                                cout << "\n";
+                                                                            }
+
+                                                                            
+                                                                            for (int i = n; i >= 1; i--) {
+                                                                                for (int s = 1; s <= n - i; s++) {
+                                                                                    cout << " ";
+                                                                                }
+                                                                                for (int j = 1; j <= 2 * i - 1; j++) {
+                                                                                    cout << "*";
+                                                                                }
+                                                                                cout << "\n";
+                                                                            }
+
+                                                                            return 0;
+                                                                            //T-
+                                                                            using namespace std;
+
+                                                                            int main() {
+                                                                                int n, a, b;
+                                                                                cin >> n >> a >> b;
+
+                                                                                long long total_sum = 0;
+
+                                                                                for (int i = 1; i <= n; i++) {
+                                                                                    int temp = i;
+                                                                                    int digit_sum = 0;
+
+                                                                                    while (temp > 0) {
+                                                                                        digit_sum += temp % 10;
+                                                                                        temp /= 10;
+                                                                                    }
+
+                                                                                    if (digit_sum >= a && digit_sum <= b) {
+                                                                                        total_sum += i;
+                                                                                    }
+                                                                                }
+
+                                                                                cout << total_sum << "\n";
+                                                                                return 0;
+                                                                                //U-
+                                                                                using namespace std;
+
+                                                                                int main() {
+                                                                                    int n;
+                                                                                    cin >> n;
+
+                                                                                    int a[1005];
+                                                                                    for (int i = 0; i < n; i++) {
+                                                                                        cin >> a[i];
+                                                                                    }
+
+                                                                                    int max_dist = 0;
+                                                                                    for (int i = 0; i < n; i++) {
+                                                                                        for (int j = i + 1; j < n; j++) {
+                                                                                            if (a[i] == a[j]) {
+                                                                                                int dist = j - i - 1;
+                                                                                                max_dist = max(max_dist, dist);
+                                                                                            }
+                                                                                        }
+                                                                                    }
+
+                                                                                    cout << max_dist << "\n";
+                                                                                    return 0;
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
